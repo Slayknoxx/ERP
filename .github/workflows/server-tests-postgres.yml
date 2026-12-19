@@ -101,7 +101,7 @@ jobs:
 
       - name: Warm up test data
         run: |
-          "$HOME/pilot/bin/pilot" -b frappe-bench frappe --site test_site run-tests --lightmode --module erpnext.tests.bootstrap_test_data
+          "$HOME/pilot/bin/pilot" -b frappe-bench frappe --site test_site run-tests --lightmode --module openledger.tests.bootstrap_test_data
 
       - name: Stop DB and stage datadir
         run: |
@@ -174,7 +174,7 @@ jobs:
           # PDF tests fetch the asset bundles from http://test_site:8000/assets/...
           ( nohup python3 -m http.server 8000 --bind 127.0.0.1 > ../web.log 2>&1 & )
           for _ in $(seq 1 15); do (exec 3<>/dev/tcp/127.0.0.1/8000) 2>/dev/null && { exec 3>&- 3<&-; break; }; sleep 1; done
-          "$HOME/pilot/benches/frappe-bench/env/bin/python" -m frappe.utils.bench_helper frappe --site test_site run-parallel-tests --lightmode --app erpnext \
+          "$HOME/pilot/benches/frappe-bench/env/bin/python" -m frappe.utils.bench_helper frappe --site test_site run-parallel-tests --lightmode --app openledger \
             --total-builds ${{ strategy.job-total }} --build-number ${{ matrix.container }}
         env:
           TYPE: server

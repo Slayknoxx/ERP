@@ -12,7 +12,7 @@ import dayjs from 'dayjs'
 import { cn } from '@/lib/utils'
 import { formatDate } from '@/lib/date'
 import { Separator } from '@/components/ui/separator'
-import { slug } from '@/lib/frappe'
+import { slug } from '@/lib/framework'
 import { PaymentEntry } from '@/types/Accounts/PaymentEntry'
 import { JournalEntry } from '@/types/Accounts/JournalEntry'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
@@ -20,7 +20,7 @@ import { Table, TableCell, TableBody, TableHead, TableHeader, TableRow } from '@
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
 import { useFrappePostCall, useSWRConfig } from 'frappe-react-sdk'
 import { toast } from 'sonner'
-import { getErrorMessage } from '@/lib/frappe'
+import { getErrorMessage } from '@/lib/framework'
 import ErrorBanner from '@/components/ui/error-banner'
 import SelectedTransactionDetails from '../BankReconciliation/SelectedTransactionDetails'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
@@ -306,7 +306,7 @@ const CancelActionLogItem = ({ item, type, timestamp, bank }: { item: ActionLogI
 
     const [isOpen, setIsOpen] = useState(false)
 
-    const { call, loading, error } = useFrappePostCall('erpnext.accounts.doctype.bank_transaction.bank_transaction.unreconcile_transaction_entry')
+    const { call, loading, error } = useFrappePostCall('openledger.accounts.doctype.bank_transaction.bank_transaction.unreconcile_transaction_entry')
     const { mutate } = useSWRConfig()
     const actionLog = useSetAtom(bankRecActionLog)
     const dates = useAtomValue(bankRecDateAtom)

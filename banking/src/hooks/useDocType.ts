@@ -13,7 +13,7 @@ export const useDocType = (doctype: string, with_parent: 0 | 1 = 1, cached_times
             if (data) {
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 data?.docs?.forEach((d: any) => {
-                    // @ts-expect-error Frappe is available in the window
+                    // @ts-expect-error framework is available in the window
                     frappe.model.add_to_locals(d)
                 })
             }

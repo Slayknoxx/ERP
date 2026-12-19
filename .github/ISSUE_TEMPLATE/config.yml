@@ -1,5 +1,5 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
-  - name: Community Forum
-    url: https://discuss.frappe.io/c/erpnext/6
-    about: For general QnA, discussions and community help.
+  - name: Project Home
+    url: https://github.com/Slayknoxx/ERP
+    about: Source code, issue tracker and project information.

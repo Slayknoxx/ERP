@@ -1,9 +1,9 @@
-# ERPNext for OSS Scanner. Enrolled at https://github.com/anthropics/oss-scanner/tree/main/projects/erpnext;
+# OpenLedger for OSS Scanner. Enrolled at https://github.com/anthropics/oss-scanner/tree/main/projects/openledger;
 # the scanner builds this file with the repository as its context, and reads threat_model.md in this directory.
 # Adapted from frappe_docker (images/production/Containerfile), but built from the scanner's checkout instead of a
-# GitHub clone: the checkout is apps/erpnext in a bench on Frappe's develop branch, and /src is a symlink to it.
+# GitHub clone: the checkout is apps/openledger in a bench on the framework's develop branch, and /src is a symlink to it.
 # MariaDB and Redis run inside this one container (the scanner has no compose services); start them with
-# `frappe-services start`. A site, test_site, with ERPNext installed and its setup wizard completed is created
+# `frappe-services start`. A site, test_site, with OpenLedger installed and its setup wizard completed is created
 # during the build.
 FROM python:3.14-slim-trixie
 
@@ -32,7 +32,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get install -y --no-install-recommends "./${deb}" && rm "${deb}" \
     && rm -rf /var/lib/apt/lists/*
 
-# Frappe needs utf8mb4 with this exact collation, or bench new-site refuses the server.
+# The framework needs utf8mb4 with this exact collation, or bench new-site refuses the server.
 RUN printf '[mysqld]\ncharacter-set-client-handshake = FALSE\ncharacter-set-server = utf8mb4\ncollation-server = utf8mb4_unicode_ci\nbind-address = 127.0.0.1\n\n[mysql]\ndefault-character-set = utf8mb4\n' \
       > /etc/mysql/mariadb.conf.d/99-frappe.cnf
 
@@ -75,22 +75,22 @@ EOF
 COPY --chown=frappe:frappe . /src
 WORKDIR /src
 
-# Build a bench on Frappe develop (ERPNext develop needs frappe >=17.0.0-dev), then move the checkout in as the erpnext
+# Build a bench on framework develop (OpenLedger develop needs frappe >=17.0.0-dev), then move the checkout in as the openledger
 # app and point /src back at it. The app must be a real directory inside the bench so paths resolve inside it.
 USER frappe
 RUN cd /home/frappe \
     && bench init --skip-assets --frappe-branch "${FRAPPE_BRANCH}" --python "$(command -v python3)" frappe-bench \
     && cd frappe-bench \
-    && sudo mv /src apps/erpnext && sudo ln -s /home/frappe/frappe-bench/apps/erpnext /src \
-    && echo erpnext >> sites/apps.txt \
-    && env/bin/pip install --no-cache-dir -e apps/erpnext \
+    && sudo mv /src apps/openledger && sudo ln -s /home/frappe/frappe-bench/apps/openledger /src \
+    && echo openledger >> sites/apps.txt \
+    && env/bin/pip install --no-cache-dir -e apps/openledger \
     && bench setup requirements && bench setup requirements --dev \
     && bench build \
     && bench set-config -g chromium_path /usr/lib/chromium/chromium-headless-shell
 
-# Create test_site with ERPNext installed (Administrator password: admin; MariaDB root password: root). Administrator
+# Create test_site with OpenLedger installed (Administrator password: admin; MariaDB root password: root). Administrator
 # completes the setup wizard (company "Scanner Company", abbreviation SC, country India), because permission testing
-# on a site without it gives misleading results. ERPNext's test suite cannot run on such a site (it creates its own
+# on a site without it gives misleading results. OpenLedger's test suite cannot run on such a site (it creates its own
 # companies and fiscal years), so tests are not enabled. One user per actor level, all with the password
 # scanner-user-pw:
 #   website@example.com        Website User (customer/supplier portal)
@@ -107,7 +107,7 @@ RUN set -e \
     && mariadb -e "ALTER USER 'root'@'localhost' IDENTIFIED BY 'root'; FLUSH PRIVILEGES;" \
     && frappe-services start \
     && su frappe -c "cd /home/frappe/frappe-bench \
-         && bench new-site test_site --db-root-password root --admin-password admin --mariadb-user-host-login-scope=localhost --install-app erpnext \
+         && bench new-site test_site --db-root-password root --admin-password admin --mariadb-user-host-login-scope=localhost --install-app openledger \
          && bench --site test_site set-config host_name http://test_site:8000 \
          && bench --site test_site execute frappe.desk.page.setup_wizard.setup_wizard.setup_complete --kwargs \"{'args': {'language': 'English', 'country': 'India', 'timezone': 'Asia/Kolkata', 'currency': 'INR', 'company_name': 'Scanner Company', 'company_abbr': 'SC', 'chart_of_accounts': 'Standard', 'fy_start_date': '2026-04-01', 'fy_end_date': '2027-03-31'}}\" \
          && bench --site test_site execute frappe.is_setup_complete | grep -qix true \
@@ -120,12 +120,12 @@ RUN set -e \
          && bench use test_site" \
     && frappe-services stop
 
-# Cheap check that the image works: the site answers over HTTP with ERPNext installed. A failure does not abort the
+# Cheap check that the image works: the site answers over HTTP with OpenLedger installed. A failure does not abort the
 # build.
 RUN frappe-services start \
-    && (su frappe -c "cd /home/frappe/frappe-bench && bench --site test_site list-apps | grep -q erpnext \
+    && (su frappe -c "cd /home/frappe/frappe-bench && bench --site test_site list-apps | grep -q openledger \
           && (bench serve --port 8000 > /tmp/serve.log 2>&1 &) \
           && for _ in \$(seq 60); do curl -sf -H 'Host: test_site' http://127.0.0.1:8000/api/method/ping && break; sleep 1; done \
           && curl -sf -H 'Host: test_site' http://127.0.0.1:8000/api/method/ping" \
-        || echo "WARNING: erpnext smoke check failed") \
+        || echo "WARNING: openledger smoke check failed") \
     ; pkill -f 'bench serve' ; pkill -f 'frappe.utils.bench_helper' ; frappe-services stop

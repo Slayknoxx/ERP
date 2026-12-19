@@ -11,7 +11,7 @@ import { ListView, type ListViewColumnMeta } from "@/components/ui/list-view"
 import { Table, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { formatCurrency } from "@/lib/numbers"
 import { getCompanyCurrency } from "@/lib/company"
-import { slug } from "@/lib/frappe"
+import { slug } from "@/lib/framework"
 import { CheckCircle2, ReceiptTextIcon, XCircle } from "lucide-react"
 import ErrorBanner from "@/components/ui/error-banner"
 import { Badge } from "@/components/ui/badge"
@@ -280,7 +280,7 @@ const ForceClearVoucherForm = ({ voucher, bankAccount, companyID, onClose }: { v
         }
     })
 
-    const { call, loading, error } = useFrappePostCall('erpnext.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool.update_clearance_date')
+    const { call, loading, error } = useFrappePostCall('openledger.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool.update_clearance_date')
 
     const onSubmit = (data: { clearance_date: string }) => {
         call({

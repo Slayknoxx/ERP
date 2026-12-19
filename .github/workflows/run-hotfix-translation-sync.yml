@@ -44,12 +44,12 @@ jobs:
         with:
           node-version: 24
 
-      - name: Get Frappe Release Bot token
+      - name: Get Release Bot token
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
-          client-id: ${{ vars.FRAPPE_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.FRAPPE_BOT_PRIVATE_KEY }}
+          client-id: ${{ vars.REVIEW_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.REVIEW_BOT_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
 

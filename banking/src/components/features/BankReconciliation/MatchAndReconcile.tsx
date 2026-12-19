@@ -20,7 +20,7 @@ import { Badge } from "@/components/ui/badge"
 import { flt, formatCurrency, getCurrencyFormatInfo, getCurrencyPrecision } from "@/lib/numbers"
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip"
 import { Skeleton } from "@/components/ui/skeleton"
-import { slug } from "@/lib/frappe"
+import { slug } from "@/lib/framework"
 import _ from "@/lib/translate"
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import TransferModal from "./TransferModal"
@@ -965,7 +965,7 @@ const OlderUnreconciledTransactionsBanner = () => {
             count: number,
             oldest_date: string
         }
-    }>("erpnext.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool.get_older_unreconciled_transactions", {
+    }>("openledger.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool.get_older_unreconciled_transactions", {
         bank_account: selectedBank?.name,
         from_date: dates.fromDate,
     }, undefined, {

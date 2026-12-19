@@ -1,42 +1,42 @@
 accounts:
-- erpnext/accounts/**
-- erpnext/controllers/accounts_controller.py
-- erpnext/controllers/taxes_and_totals.py
+- openledger/accounts/**
+- openledger/controllers/accounts_controller.py
+- openledger/controllers/taxes_and_totals.py
 
 stock:
-- erpnext/stock/**
-- erpnext/controllers/stock_controller.py
-- erpnext/controllers/item_variant.py
+- openledger/stock/**
+- openledger/controllers/stock_controller.py
+- openledger/controllers/item_variant.py
 
 assets:
-- erpnext/assets/**
+- openledger/assets/**
 
 regional:
-- erpnext/regional/**
+- openledger/regional/**
 
 selling:
-- erpnext/selling/**
-- erpnext/controllers/selling_controller.py
+- openledger/selling/**
+- openledger/controllers/selling_controller.py
 
 buying:
-- erpnext/buying/**
-- erpnext/controllers/buying_controller.py
+- openledger/buying/**
+- openledger/controllers/buying_controller.py
 
 support:
-- erpnext/support/**
+- openledger/support/**
 
 POS:
-- erpnext/accounts/doctype/pos*/**
-- erpnext/selling/page/point_of_sale/**
+- openledger/accounts/doctype/pos*/**
+- openledger/selling/page/point_of_sale/**
 
 maintenance:
-- erpnext/maintenance/**
+- openledger/maintenance/**
 
 manufacturing:
-- erpnext/manufacturing/**
+- openledger/manufacturing/**
 
 crm:
-- erpnext/crm/**
+- openledger/crm/**
 
 projects:
-- erpnext/projects/**
+- openledger/projects/**

@@ -59,7 +59,7 @@ const BulkInternalTransferForm = ({ transactions }: { transactions: Unreconciled
 
     const setIsOpen = useSetAtom(bankRecTransferModalAtom)
 
-    const { call: createPaymentEntry, loading, error } = useFrappePostCall<{ message: { transaction: BankTransaction, payment_entry: PaymentEntry }[] }>('erpnext.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool.create_bulk_internal_transfer')
+    const { call: createPaymentEntry, loading, error } = useFrappePostCall<{ message: { transaction: BankTransaction, payment_entry: PaymentEntry }[] }>('openledger.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool.create_bulk_internal_transfer')
 
     const onReconcile = useRefreshUnreconciledTransactions()
     const addToActionLog = useUpdateActionLog()
@@ -165,7 +165,7 @@ const InternalTransferForm = ({ selectedBankAccount, selectedTransaction }: { se
 
     const onReconcile = useRefreshUnreconciledTransactions()
 
-    const { call: createPaymentEntry, loading, error, isCompleted } = useFrappePostCall<{ message: { transaction: BankTransaction, payment_entry: PaymentEntry } }>('erpnext.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool.create_internal_transfer')
+    const { call: createPaymentEntry, loading, error, isCompleted } = useFrappePostCall<{ message: { transaction: BankTransaction, payment_entry: PaymentEntry } }>('openledger.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool.create_internal_transfer')
 
     const setBankRecUnreconcileModalAtom = useSetAtom(bankRecUnreconcileModalAtom)
     const addToActionLog = useUpdateActionLog()
@@ -394,7 +394,7 @@ const BankOrCashPicker = ({ bankAccount, onAccountChange, selectedAccount, compa
 
 const CashPicker = ({ company, selectedAccount, setSelectedAccount }: { company: string, selectedAccount: string, setSelectedAccount: (account: string) => void }) => {
 
-    const { data } = useFrappeGetCall('erpnext.accounts.default_accounts.get_company_default_account', {
+    const { data } = useFrappeGetCall('openledger.accounts.default_accounts.get_company_default_account', {
         company,
         purpose: 'CASH'
     }, company ? undefined : null, {
@@ -433,7 +433,7 @@ const RecommendedTransferAccount = ({ transaction, onAccountChange }: { transact
     const paid_from = watch('paid_from')
     const paid_to = watch('paid_to')
 
-    const { data } = useFrappeGetCall('erpnext.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool.search_for_transfer_transaction', {
+    const { data } = useFrappeGetCall('openledger.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool.search_for_transfer_transaction', {
         transaction_id: transaction.name
     }, undefined, {
         revalidateOnFocus: false,

@@ -9,7 +9,7 @@ import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { useFrappeGetCall } from 'frappe-react-sdk'
-import { scrub } from '@/lib/frappe'
+import { scrub } from '@/lib/framework'
 import { useMemo } from 'react'
 
 const MatchFilters = () => {
@@ -41,7 +41,7 @@ const MatchFilters = () => {
 
 const MatchFiltersContent = () => {
 
-    const { data } = useFrappeGetCall<{ message: string[] }>("erpnext.accounts.doctype.bank_transaction.bank_transaction.get_doctypes_for_bank_reconciliation", undefined,
+    const { data } = useFrappeGetCall<{ message: string[] }>("openledger.accounts.doctype.bank_transaction.bank_transaction.get_doctypes_for_bank_reconciliation", undefined,
         "bank_rec_doctypes", {
         revalidateOnFocus: false,
         revalidateIfStale: false,

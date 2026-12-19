@@ -73,16 +73,16 @@ git config --global --add safe.directory "$GITHUB_WORKSPACE"
 git config --global --add safe.directory "$GITHUB_WORKSPACE/.git"
 
 # By commit: a pull_request checkout is a detached merge commit with no branch to clone.
-erpnext_commit=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)
+openledger_commit=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)
 if [ "$DB" = postgres ] || "$mariadb_server"; then
     pilot get-app https://github.com/frappe/payments --branch develop --skip-assets
 fi
-pilot get-app "$GITHUB_WORKSPACE" --branch "$erpnext_commit" --skip-assets
+pilot get-app "$GITHUB_WORKSPACE" --branch "$openledger_commit" --skip-assets
 
 if [ "$DB" = mariadb ] && ! "$mariadb_server"; then
     mkdir -p sites/test_site
     jq 'del(.install_apps)' "$GITHUB_WORKSPACE/.github/helper/site_config_mariadb.json" > sites/test_site/site_config.json
-    printf 'frappe\nerpnext\n' > sites/apps.txt
+    printf 'frappe\nopenledger\n' > sites/apps.txt
     mariadb -h 127.0.0.1 -u root -proot <<'SQL'
 SET GLOBAL character_set_server = 'utf8mb4', GLOBAL collation_server = 'utf8mb4_unicode_ci';
 CREATE USER 'test_frappe'@'%' IDENTIFIED BY 'test_frappe';
@@ -101,9 +101,9 @@ if [ ! -f sites/assets/assets.json ]; then
     printf '{}\n' > sites/assets/assets.json
 fi
 # The site install does not need the assets, so build them while it runs.
-pilot build --apps frappe payments erpnext &
+pilot build --apps frappe payments openledger &
 build_pid=$!
-pilot new-site test_site --admin-password admin --apps frappe payments erpnext --skip-assets
+pilot new-site test_site --admin-password admin --apps frappe payments openledger --skip-assets
 wait "$build_pid"
 # Pilot enables the scheduler on new sites; bench left it off.
 pilot -b frappe-bench frappe --site test_site disable-scheduler

@@ -1,0 +1,12 @@
+OpenLedger ERP
+Copyright (c) OpenLedger ERP Contributors and original contributors.
+
+This repository is a fork of ERPNext. Original code is Copyright (c) Frappe Technologies Pvt. Ltd. and Contributors and is licensed under the GNU General Public License, version 3 (see license.txt). Copyright notices in individual files are retained as required by the license.
+
+Trademark notice
+----------------
+OpenLedger ERP is an independent fork and is not affiliated with, endorsed by, or sponsored by Frappe Technologies Pvt. Ltd. or the ERPNext project.
+
+ERPNext and Frappe are trademarks of Frappe Technologies Pvt. Ltd. Those names appear in this repository only where necessary to identify the original project, the copyright owner, or the framework dependency, and do not imply endorsement or sponsorship.
+
+The OpenLedger ERP name and logo are covered by TRADEMARK_POLICY.md.

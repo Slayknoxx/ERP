@@ -29,12 +29,12 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Get Frappe Release Bot token
+      - name: Get Release Bot token
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
-          client-id: ${{ vars.FRAPPE_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.FRAPPE_BOT_PRIVATE_KEY }}
+          client-id: ${{ vars.REVIEW_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.REVIEW_BOT_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
 
@@ -45,7 +45,7 @@ jobs:
           upload_sources: false
           upload_translations: false
           download_translations: true
-          crowdin_branch_name: "[frappe.erpnext] ${{ matrix.branch }}"
+          crowdin_branch_name: "[openledger] ${{ matrix.branch }}"
           skip_ref_checkout: true
           localization_branch_name: l10n_crowdin_${{ matrix.branch }}
           create_pull_request: true

@@ -306,7 +306,7 @@ function itemOptions(part) {
 					<DeskControl
 						:model-value="part.uom"
 						options="UOM"
-						query="erpnext.controllers.queries.get_item_uom_query"
+						query="openledger.controllers.queries.get_item_uom_query"
 						:filters="{ item_code: part.item_code }"
 						:disabled="!part.item_code || !!part.exclude_from_bom"
 						@update:model-value="Object.assign(part, { uom: $event, conversion_factor: 0 })"

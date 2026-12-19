@@ -1,6 +1,6 @@
-# ERPNext
+# OpenLedger
 
-The business vocabulary of ERPNext. A term here means one thing everywhere in the code, commits and PRs.
+The business vocabulary of OpenLedger. A term here means one thing everywhere in the code, commits and PRs.
 
 ## Documents and parties
 

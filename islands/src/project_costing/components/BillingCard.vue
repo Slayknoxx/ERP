@@ -9,7 +9,7 @@ import { form_route, list_route } from "../costing.js";
 import { useFormat } from "../format.js";
 
 const INVOICES =
-	"/api/v2/method/erpnext.projects.doctype.project.costing.project_costing.get_project_invoices";
+	"/api/v2/method/openledger.projects.doctype.project.costing.project_costing.get_project_invoices";
 
 const props = defineProps({
 	view: { type: Object, required: true },

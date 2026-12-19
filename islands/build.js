@@ -1,13 +1,13 @@
 import { buildIslands } from "@framework/ui/vite/island";
 
 await buildIslands({
-	app: "erpnext",
+	app: "openledger",
 	root: import.meta.dirname,
 	entries: {
-		"erpnext.bom_browser": "src/bom_browser/index.js",
-		"erpnext.plant_builder": "src/plant_builder/index.js",
-		"erpnext.project_costing": "src/project_costing/index.js",
-		"erpnext.project_overview": "src/project_overview/index.js",
+		"openledger.bom_browser": "src/bom_browser/index.js",
+		"openledger.plant_builder": "src/plant_builder/index.js",
+		"openledger.project_costing": "src/project_costing/index.js",
+		"openledger.project_overview": "src/project_overview/index.js",
 	},
 	production: process.argv.includes("--production"),
 	watch: process.argv.includes("--watch"),

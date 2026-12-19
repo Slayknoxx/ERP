@@ -1,4 +1,4 @@
-const METHOD = "erpnext.manufacturing.page.plant_builder.plant_builder.";
+const METHOD = "openledger.manufacturing.page.plant_builder.plant_builder.";
 
 export const call = (method, args = {}) => window.frappe.xcall(METHOD + method, args);
 

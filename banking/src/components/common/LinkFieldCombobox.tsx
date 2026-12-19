@@ -1,5 +1,5 @@
 import { useDocType } from "@/hooks/useDocType";
-import { getSystemDefault, slug } from "@/lib/frappe";
+import { getSystemDefault, slug } from "@/lib/framework";
 import { Filter, useFrappeGetCall, useFrappeGetDocList } from "frappe-react-sdk"
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { canCreateDocument } from "@/lib/permissions";

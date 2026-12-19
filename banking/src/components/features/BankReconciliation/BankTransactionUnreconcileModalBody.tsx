@@ -9,7 +9,7 @@ import ErrorBanner from "@/components/ui/error-banner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { formatCurrency } from "@/lib/numbers"
 import { Badge } from "@/components/ui/badge"
-import { slug } from "@/lib/frappe"
+import { slug } from "@/lib/framework"
 import SelectedTransactionDetails from "./SelectedTransactionDetails"
 import _ from "@/lib/translate"
 
@@ -23,7 +23,7 @@ const BankTransactionUnreconcileModalBody = () => {
 
 	const { data: transaction, error, isLoading } = useFrappeGetDoc<BankTransaction>('Bank Transaction', unreconcileModal)
 
-	const { call, loading, error: unreconcileError } = useFrappePostCall('erpnext.accounts.doctype.bank_transaction.bank_transaction.unreconcile_transaction')
+	const { call, loading, error: unreconcileError } = useFrappePostCall('openledger.accounts.doctype.bank_transaction.bank_transaction.unreconcile_transaction')
 
 	const onUnreconcile = (event: React.MouseEvent<HTMLButtonElement>) => {
 		call({

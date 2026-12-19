@@ -8,7 +8,7 @@ permissions:
   packages: read
 
 concurrency:
-  group: pr-checks-erpnext-${{ github.event.number }}
+  group: pr-checks-openledger-${{ github.event.number }}
   cancel-in-progress: true
 
 env:
@@ -20,9 +20,9 @@ jobs:
   linters:
     name: linters
     if: ${{ !(github.event.pull_request.user.login == 'mergify[bot]' && startsWith(github.head_ref, 'mergify/merge-queue/')) }}
-    runs-on: erpnext-arc-light
+    runs-on: openledger-arc-light
     container:
-      image: ghcr.io/frappe/erpnext-ci-mariadb:py3.14-node24-mariadb11.8
+      image: ghcr.io/Slayknoxx/ERP-ci-mariadb:py3.14-node24-mariadb11.8
       credentials:
         username: ${{ secrets.GHCR_USERNAME || github.actor }}
         password: ${{ secrets.GHCR_TOKEN || github.token }}
@@ -44,9 +44,9 @@ jobs:
   advisory:
     name: advisory checks
     if: ${{ !(github.event.pull_request.user.login == 'mergify[bot]' && startsWith(github.head_ref, 'mergify/merge-queue/')) }}
-    runs-on: erpnext-arc-light
+    runs-on: openledger-arc-light
     container:
-      image: ghcr.io/frappe/erpnext-ci-mariadb:py3.14-node24-mariadb11.8
+      image: ghcr.io/Slayknoxx/ERP-ci-mariadb:py3.14-node24-mariadb11.8
       credentials:
         username: ${{ secrets.GHCR_USERNAME || github.actor }}
         password: ${{ secrets.GHCR_TOKEN || github.token }}

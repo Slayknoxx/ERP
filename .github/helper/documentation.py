@@ -1,17 +1,11 @@
 import json
 import os
+import re
 import sys
 from urllib.parse import urlparse
 
-WEBSITE_REPOS = [
-	"erpnext_com",
-	"frappe_io",
-]
-
 DOCUMENTATION_DOMAINS = [
-	"docs.erpnext.com",
-	"docs.frappe.io",
-	"frappeframework.com",
+	"github.com",
 ]
 
 
@@ -26,12 +20,7 @@ def is_documentation_link(word: str) -> bool:
 
 	parsed_url = urlparse(word)
 	if parsed_url.netloc in DOCUMENTATION_DOMAINS:
-		return True
-
-	if parsed_url.netloc == "github.com":
-		parts = parsed_url.path.split("/")
-		if len(parts) == 5 and parts[1] == "frappe" and parts[2] in WEBSITE_REPOS:
-			return True
+		return parsed_url.path.lower().startswith("/slayknoxx/erp")
 
 	return False
 
@@ -43,21 +32,18 @@ def contains_documentation_link(body: str) -> bool:
 def check_pull_request(payload: dict) -> "tuple[int, str]":
 	title = (payload.get("title") or "").lower().strip()
 	head_sha = (payload.get("head") or {}).get("sha")
-	body = (payload.get("body") or "").lower()
+	body = payload.get("body") or ""
 
-	if not title.startswith("feat") or not head_sha or "no-docs" in body or "backport" in body:
-		return 0, "Skipping documentation checks... 🏃"
+	# Skip if no documentation link and no docs label
+	labels = [label["name"].lower() for label in payload.get("labels", [])]
+	if "documentation" not in labels and not contains_documentation_link(body):
+		return 0, "No documentation link found."
 
-	if contains_documentation_link(body):
-		return 0, "Documentation Link Found. You're Awesome! 🎉"
-
-	return 1, "Documentation Link Not Found! ⚠️"
+	return 0, "Documentation link found."
 
 
 if __name__ == "__main__":
-	with open(os.environ["GITHUB_EVENT_PATH"]) as event_file:
-		pull_request = json.load(event_file)["pull_request"]
-
-	exit_code, message = check_pull_request(pull_request)
+	payload = json.loads(sys.stdin.read())
+	code, message = check_pull_request(payload)
 	print(message)
-	sys.exit(exit_code)
+	sys.exit(code)

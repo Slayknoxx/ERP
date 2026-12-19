@@ -1,37 +1,21 @@
 ## Logo and Trademark Policy
 
-The brand name ERPNext and the logo are trademarks of Frappe Technologies Pvt. Ltd.
+The OpenLedger ERP name and logo identify this project and its official releases.
 
-### Introduction
+### Ownership
 
-Frappe Technologies Pvt. Ltd. (Frappe) owns and oversees the trademarks for the ERPNext name and logos. We have developed this trademark usage policy with the following goals in mind:
+The OpenLedger ERP name and logo are used by the OpenLedger ERP project to identify its software and releases. Nothing in this policy grants permission to use the OpenLedger ERP name or logo in a way that suggests endorsement, partnership or official status.
 
-- We’d like to make it easy for anyone to use the ERPNext name or logo for community-oriented efforts that help spread and improve ERPNext.
-- We’d like to make it clear how ERPNext-related businesses and projects can (and cannot) use the ERPNext name and logo.
-- We’d like to make it hard for anyone to use the ERPNext name and logo to unfairly profit from, trick or confuse people who are looking for official ERPNext resources.
+This project is an independent community fork. It is not affiliated with, endorsed by, or sponsored by Frappe Technologies Pvt. Ltd. or the ERPNext project. ERPNext and Frappe are trademarks of Frappe Technologies Pvt. Ltd.; they are referenced only to identify the origin of the code and the framework dependency.
 
-### Frappe Trademark Usage Policy
+### Using the OpenLedger ERP name and logo
 
-Permission from Frappe is required to use the ERPNext name or logo as part of any project, product, service, domain or company name.
+- You may use the OpenLedger ERP name to truthfully refer to this project, its source code and its documentation.
+- You may redistribute modified versions under the terms of the GNU General Public License v3, provided you do not use the OpenLedger ERP name or logo as the branding of your modified product in a way that could confuse users about its origin or official status.
+- You may not use the OpenLedger ERP name or logo as part of a company, product, service or domain name in a way that suggests affiliation with or endorsement by the OpenLedger ERP project.
 
-We will grant permission to use the ERPNext name and logo for projects that meet the following criteria:
+### Third-party names
 
-- The primary purpose of your project is to promote the spread and improvement of the ERPNext software.
-- Your project is non-commercial in nature (it can make money to cover its costs or contribute to non-profit entities, but it cannot be run as a for-profit project or business).
-- Your project neither promotes nor is associated with entities that currently fail to comply with the GPL license under which ERPNext is distributed.
+All other product names, logos and trademarks mentioned in this repository are the property of their respective owners. The GNU General Public License v3 licenses copyright in the code; it does not grant trademark rights.
 
-If your project meets these criteria, you will be permitted to use the ERPNext name and logo to promote your project in any way you see fit with one exception: Please do not use ERPNext as part of a domain name.
-
-Use of the ERPNext name and logo is additionally allowed in the following situations:
-
-All other ERPNext-related businesses or projects can use the ERPNext name and logo to refer to and explain their services, but they cannot use them as part of a product, project, service, domain, or company name and they cannot use them in any way that suggests an affiliation with or endorsement by ERPNext or Frappe Technologies or the ERPNext open source project. For example, a consulting company can describe its business as “123 Web Services, offering ERPNext consulting for small businesses,” but cannot call its business “The ERPNext Consulting Company.”
-
-Similarly, it’s OK to use the ERPNext logo as part of a page that describes your products or services, but it is not OK to use it as part of your company or product logo or branding itself. Under no circumstances is it permitted to use ERPNext as part of a top-level domain name.
-
-We do not allow the use of the trademark in advertising, including AdSense/AdWords.
-
-Please note that it is not the goal of this policy to limit commercial activity around ERPNext. We encourage ERPNext-based businesses, and we would love to see hundreds of them.
-
-When in doubt about your use of the ERPNext name or logo, please contact Frappe Technologies for clarification.
-
-(inspired by WordPress)
+When in doubt about your use of the OpenLedger ERP name or logo, open an issue at https://github.com/Slayknoxx/ERP/issues.

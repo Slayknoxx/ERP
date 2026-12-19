@@ -1,18 +1,18 @@
-# ERPNext Agent Guide
+# OpenLedger Agent Guide
 
-ERPNext is an open source ERP built as a Frappe Framework app. It covers accounting, buying, selling, stock, manufacturing, subcontracting, assets, projects, CRM and support for companies of any size. Domain terms are in [GLOSSARY.md](GLOSSARY.md). Use those words in code, commits and PRs.
+OpenLedger ERP is an open source ERP built on a Python/JavaScript application framework. It covers accounting, buying, selling, stock, manufacturing, subcontracting, assets, projects, CRM and support for companies of any size. Domain terms are in [GLOSSARY.md](GLOSSARY.md). Use those words in code, commits and PRs.
 
 ## Repository map
 
-- `erpnext/<module>/`: one folder per module in `erpnext/modules.txt` (accounts, stock, buying, selling, manufacturing, subcontracting, assets, projects, ...).
-- `erpnext/crm/` and `erpnext/support/`: will be removed in the next major version. Do not build new features on them.
-- `erpnext/<module>/doctype/<doctype>/`: DocType JSON, Python controller, JS form script and tests.
-- `erpnext/<module>/doctype/<doctype>/services/` and `erpnext/<module>/services/`: logic split out of large controllers. Search the whole tree for a function before you conclude it does not exist.
-- `erpnext/controllers/`: shared transaction logic.
-- `erpnext/<module>/report/`: script and query reports.
-- `erpnext/patches/` + `erpnext/patches.txt`: data migrations, run on `bench migrate`.
-- `erpnext/deprecation_dumpster.py`: deprecated functions, kept until their removal version.
-- `erpnext/tests/utils.py`: `ERPNextTestSuite` and test helpers.
+- `openledger/<module>/`: one folder per module in `openledger/modules.txt` (accounts, stock, buying, selling, manufacturing, subcontracting, assets, projects, ...).
+- `openledger/crm/` and `openledger/support/`: will be removed in the next major version. Do not build new features on them.
+- `openledger/<module>/doctype/<doctype>/`: DocType JSON, Python controller, JS form script and tests.
+- `openledger/<module>/doctype/<doctype>/services/` and `openledger/<module>/services/`: logic split out of large controllers. Search the whole tree for a function before you conclude it does not exist.
+- `openledger/controllers/`: shared transaction logic.
+- `openledger/<module>/report/`: script and query reports.
+- `openledger/patches/` + `openledger/patches.txt`: data migrations, run on `bench migrate`.
+- `openledger/deprecation_dumpster.py`: deprecated functions, kept until their removal version.
+- `openledger/tests/utils.py`: `OpenLedgerTestSuite` and test helpers.
 
 ## Controller hierarchy
 
@@ -28,9 +28,9 @@ Transactions inherit shared behaviour. Change it at the lowest level that covers
 ## Ledgers are the source of truth
 
 - **General Ledger** (`GL Entry`): built in `accounts/general_ledger.py` from each controller's `get_gl_entries()`.
-- **Payment Ledger** (`Payment Ledger Entry`): outstanding and reconciliation for receivable and payable accounts. See `erpnext/accounts/README.md`.
-- **Stock Ledger** (`Stock Ledger Entry`): quantity and valuation per item and warehouse. Built in `stock/stock_ledger.py`. See `erpnext/stock/spec/README.md`.
-- A back-dated stock transaction queues a **Repost Item Valuation**. It does not recalculate future entries inline. See `erpnext/stock/spec/reposting.md`.
+- **Payment Ledger** (`Payment Ledger Entry`): outstanding and reconciliation for receivable and payable accounts. See `openledger/accounts/README.md`.
+- **Stock Ledger** (`Stock Ledger Entry`): quantity and valuation per item and warehouse. Built in `stock/stock_ledger.py`. See `openledger/stock/spec/README.md`.
+- A back-dated stock transaction queues a **Repost Item Valuation**. It does not recalculate future entries inline. See `openledger/stock/spec/reposting.md`.
 - Never update ledger rows directly. Change the voucher, then cancel and amend it, or repost it.
 - A wrong report is usually a wrong ledger. Find the voucher that wrote the bad row before you patch the report.
 
@@ -39,16 +39,16 @@ Transactions inherit shared behaviour. Change it at the lowest level that covers
 - **Server first.** Put every validation and calculation in Python. The REST API, data import and background jobs all bypass JS. If JS has to compute a value, compute it on the server too.
 - **Permissions.** Whitelisted methods check permissions (`frappe.has_permission`, `doc.check_permission`) before they read or write. `frappe.get_all` and `ignore_permissions=True` skip checks, so use them only when the caller has already been authorised.
 - **Precision.** Round only final values, to the target field's precision: `flt(x / y, doc.precision("rate"))`, not `flt(flt(x, 2) / flt(y, 2), 2)`. Round every stored value and every value used in a comparison.
-- **Databases.** ERPNext runs on MariaDB and PostgreSQL. MariaDB output is the reference: a change must not alter MariaDB's values, row count or row order. Prefer Query Builder (`frappe.qb`) to raw SQL.
+- **Databases.** OpenLedger runs on MariaDB and PostgreSQL. MariaDB output is the reference: a change must not alter MariaDB's values, row count or row order. Prefer Query Builder (`frappe.qb`) to raw SQL.
 - **No N+1 queries.** Fetch child or linked data in one query, not one query per row.
-- **Use the framework.** Use Frappe APIs and hooks. Do not monkey-patch Frappe or override its CSS/JS. If Frappe lacks a feature, change Frappe first.
+- **Use the framework.** Use the framework's APIs and hooks. Do not monkey-patch the framework or override its CSS/JS. If the framework lacks a feature, change the framework first.
 
 ## Tests
 
-- Test classes extend `ERPNextTestSuite` from `erpnext/tests/utils.py`. It rolls back after each test, so never commit, roll back or clean up in a test.
+- Test classes extend `OpenLedgerTestSuite` from `openledger/tests/utils.py`. It rolls back after each test, so never commit, roll back or clean up in a test.
 - Use `self.change_settings(...)` / `change_settings` to change settings temporarily.
 - Add a test for Python behaviour changes: bug fixes with a reproducible scenario, new server logic, or changes to ledger values. Skip tests for JS, DocType JSON, labels and pure refactors.
-- Run one targeted test: `bench --site <site> run-tests --module erpnext.stock.doctype.stock_entry.test_stock_entry --test test_name`. CI runs the full suite.
+- Run one targeted test: `bench --site <site> run-tests --module openledger.stock.doctype.stock_entry.test_stock_entry --test test_name`. CI runs the full suite.
 
 ## Commits and PRs
 

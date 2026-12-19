@@ -9,7 +9,7 @@ import { ledgerReportRoute } from "../accounts.js";
 import { form_route } from "../costing.js";
 import { useFormat } from "../format.js";
 
-const METHOD = "/api/v2/method/erpnext.projects.doctype.project.costing.accounts.get_ledger_entries";
+const METHOD = "/api/v2/method/openledger.projects.doctype.project.costing.accounts.get_ledger_entries";
 const PAGE = 20;
 
 const props = defineProps({

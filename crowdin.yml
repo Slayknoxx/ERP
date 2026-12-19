@@ -1,5 +1,5 @@
 preserve_hierarchy: true
 
 files:
-  - source: /erpnext/locale/main.pot
-    translation: /erpnext/locale/%two_letters_code%.po
+  - source: /openledger/locale/main.pot
+    translation: /openledger/locale/%two_letters_code%.po

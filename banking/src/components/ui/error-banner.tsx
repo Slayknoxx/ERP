@@ -1,4 +1,4 @@
-import { getErrorMessages } from '@/lib/frappe'
+import { getErrorMessages } from '@/lib/framework'
 import { FrappeError } from 'frappe-react-sdk'
 import { Alert, AlertDescription, AlertProps, AlertTitle } from '@/components/ui/alert'
 import { AlertCircle } from 'lucide-react'

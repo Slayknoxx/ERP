@@ -1,12 +1,8 @@
 # Security Policy
 
-The Frappe team and community take security issues in ERPNext seriously. To report a security issue, please email [security@frappe.io](mailto:security@frappe.io). Please do not report security issues through public GitHub issues or the forum.
-
-Before you report, please read our [security policy](https://frappe.io/security). It covers scope, what to include in a report, disclosure, CVE assignment and credits.
+The OpenLedger ERP maintainers and community take security issues seriously. To report a security issue, please use the repository's [Security tab](https://github.com/Slayknoxx/ERP/security/advisories/new) to submit a private vulnerability report. Please do not report security issues through public GitHub issues.
 
 ## Supported Versions
-
-We provide security fixes for the following versions of ERPNext:
 
 | Version | Supported          |
 | ------- | ------------------ |
@@ -20,16 +16,4 @@ If you are on a version that is no longer supported, please upgrade to a support
 
 ## Security Advisories
 
-We publish security advisories for ERPNext in this repository's [Security tab](https://github.com/frappe/erpnext/security/advisories).
-
-<br>
-<br>
-<div align="center">
-	<a href="https://frappe.io" target="_blank">
-		<picture>
-			<source media="(prefers-color-scheme: light)" srcset="https://frappe.io/files/Frappe-black.png">
-			<source media="(prefers-color-scheme: dark)" srcset="https://frappe.io/files/Frappe-white.png">
-			<img src="https://frappe.io/files/Frappe-black.png" alt="Frappe Technologies" height="28"/>
-		</picture>
-	</a>
-</div>
+Security advisories for OpenLedger ERP are published in this repository's [Security tab](https://github.com/Slayknoxx/ERP/security/advisories).

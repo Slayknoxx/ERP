@@ -12,13 +12,13 @@ shared:
             - check-success=Python Unit Tests (3)
             - check-success=Python Unit Tests (4)
         # Only the translation template changed: the test workflows skip it via paths-ignore
-        - -files~=^(?!erpnext/locale/main\.pot$)
+        - -files~=^(?!openledger/locale/main\.pot$)
 
 commands_restrictions:
   queue:
     conditions:
       - or:
-          - sender=@erpnext-maintainers
+          - sender=@Slayknoxx
           - sender-permission=admin
           - sender=barredterra
           - sender=vorasmit
@@ -26,7 +26,7 @@ commands_restrictions:
 pull_request_rules:
   - name: Auto-close PRs on stable branch
     conditions:
-      - author!=frappe-release-bot[bot]
+      - author!=release-bot[bot]
       - author!=mergify[bot]
       - base~=^version-\d+$
     actions:
@@ -34,7 +34,7 @@ pull_request_rules:
       comment:
         message: |
           @{{author}}, thanks for the contribution, but we do not accept pull requests on a stable branch. Please raise PR on an appropriate hotfix branch.
-          https://github.com/frappe/erpnext/wiki/Pull-Request-Checklist#which-branch
+          https://github.com/Slayknoxx/ERP/wiki/Pull-Request-Checklist#which-branch
   - name: backport to develop
     conditions:
       - label="backport develop"

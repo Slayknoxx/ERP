@@ -1,17 +1,17 @@
-# Threat model: ERPNext
+# Threat model: OpenLedger
 
 ## What this project does and where untrusted input enters
-ERPNext is an ERP (accounting, stock, selling, buying, manufacturing, projects, assets, CRM, point of sale) built as
-an app on the Frappe Framework. It runs on the public Internet, often with several companies on one site and many
-sites on one bench. ERPNext has no HTTP stack of its own. Input arrives through Frappe into ERPNext code:
-- Functions decorated with `@frappe.whitelist()` across `erpnext/`. This is the main surface. Doctype controller
+OpenLedger is an ERP (accounting, stock, selling, buying, manufacturing, projects, assets, CRM, point of sale) built as
+an app on the framework. It runs on the public Internet, often with several companies on one site and many
+sites on one bench. OpenLedger has no HTTP stack of its own. Input arrives through the framework into OpenLedger code:
+- Functions decorated with `@frappe.whitelist()` across `openledger/`. This is the main surface. Doctype controller
   methods are reached through `run_doc_method`.
-- The standard REST, list and report API on ERPNext DocTypes, and script and query reports (`erpnext/*/report/`)
+- The standard REST, list and report API on OpenLedger DocTypes, and script and query reports (`openledger/*/report/`)
   that build SQL from user filters.
 - Controller hooks (`validate`, `on_submit`, `on_cancel` and so on) running on user-supplied document data.
-- Portal and website pages for customers and suppliers (`erpnext/templates/`, `erpnext/www/`): orders, invoices,
+- Portal and website pages for customers and suppliers (`openledger/templates/`, `openledger/www/`): orders, invoices,
   quotations, request for quotation, addresses.
-- Point of Sale (`erpnext/selling/page/point_of_sale/`), data import, bank statement import and the banking UI
+- Point of Sale (`openledger/selling/page/point_of_sale/`), data import, bank statement import and the banking UI
   (`banking/`).
 - Integrations that take webhooks or remote data.
 
@@ -19,7 +19,7 @@ sites on one bench. ERPNext has no HTTP stack of its own. Input arrives through 
 From least to most privileged:
 1. **Guest**: not logged in.
 2. **Website User**: a customer or supplier portal user. They must see only their own party's documents.
-3. **System User** with ERPNext roles: Accounts User, Sales User, Purchase User, Stock User, Manufacturing User,
+3. **System User** with OpenLedger roles: Accounts User, Sales User, Purchase User, Stock User, Manufacturing User,
    Projects User and so on. Each role's DocPerm rows are a boundary.
 4. **System Manager**, and managers such as Accounts Manager: trusted to configure their area.
 5. **Administrator** and anyone with shell access to the bench: fully trusted.
@@ -40,7 +40,7 @@ The boundaries that matter:
   approval or credit-limit controls, or posting to another company's accounts.
 - **Portal access**, and stored XSS in fields that render in Desk or print formats.
 
-Out of scope: the Frappe Framework itself (enrolled separately as `frappe`), `node_modules/`, generated files, test
+Out of scope: the Framework itself (enrolled separately as `frappe`), `node_modules/`, generated files, test
 fixtures, and demo data.
 
 ## What counts as a finding
@@ -72,12 +72,12 @@ Report one finding per root cause and list every entry point it reaches.
 - **Low**: enumeration, a metadata leak, or missing defence in depth.
 
 ## How to exercise it
-The image has a bench at `/home/frappe/frappe-bench` on Frappe `develop`, with the checkout at `apps/erpnext` (`/src`
-links to it), and a site `test_site` with ERPNext installed. Administrator has completed the setup wizard: company
+The image has a bench at `/home/frappe/frappe-bench` on the framework's `develop` branch, with the checkout at `apps/openledger` (`/src`
+links to it), and a site `test_site` with OpenLedger installed. Administrator has completed the setup wizard: company
 `Scanner Company` (abbreviation `SC`), country India, currency INR.
 
-ERPNext's own test suite does not run on this site: it creates its own companies and fiscal years
-(`erpnext/tests/utils.py`) and fails where the setup wizard already has. Reproduce findings over HTTP instead.
+OpenLedger's own test suite does not run on this site: it creates its own companies and fiscal years
+(`openledger/tests/utils.py`) and fails where the setup wizard already has. Reproduce findings over HTTP instead.
 - `frappe-services start` starts MariaDB and Redis, which work offline. `frappe-services stop` stops them.
 - Web server: `echo '127.0.0.1 test_site' >> /etc/hosts`, then `su frappe -c "cd ~/frappe-bench && bench serve --port 8000" &`
   and `curl http://test_site:8000/api/method/ping`.

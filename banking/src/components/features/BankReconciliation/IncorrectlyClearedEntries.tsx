@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/date"
 import { ListView, type ListViewColumnMeta } from "@/components/ui/list-view"
 import { formatCurrency } from "@/lib/numbers"
 import { getCompanyCurrency } from "@/lib/company"
-import { getErrorMessage, slug } from "@/lib/frappe"
+import { getErrorMessage, slug } from "@/lib/framework"
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
 import { PartyPopper } from "lucide-react"
@@ -73,7 +73,7 @@ const IncorrectlyClearedEntriesView = () => {
 
     const formattedToDate = formatDate(dates.toDate)
 
-    const { call: clearClearingDate } = useFrappePostCall('erpnext.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool.clear_clearing_date')
+    const { call: clearClearingDate } = useFrappePostCall('openledger.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool.clear_clearing_date')
 
     const onClearClick = useCallback(
         (voucher_type: string, voucher_name: string) => {

@@ -12,8 +12,8 @@ from pathlib import Path
 
 from babel.messages.pofile import read_po, write_po
 
-DEVELOP = Path("/tmp/develop-po/erpnext/locale/")
-LOCALE  = Path("./apps/erpnext/erpnext/locale/")
+DEVELOP = Path("/tmp/develop-po/openledger/locale/")
+LOCALE  = Path("./apps/openledger/openledger/locale/")
 
 added = updated = 0
 

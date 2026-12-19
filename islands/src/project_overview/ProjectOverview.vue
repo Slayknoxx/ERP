@@ -16,7 +16,7 @@ import TaskDonut from "./components/TaskDonut.vue";
 import { createFormat, provideFormat } from "./format.js";
 import { createActions, provideActions } from "./host.js";
 
-const OVERVIEW = "/api/v2/method/erpnext.projects.doctype.project.project_overview.get_project_overview";
+const OVERVIEW = "/api/v2/method/openledger.projects.doctype.project.project_overview.get_project_overview";
 
 const props = defineProps({
 	doctype: { type: String, default: "Project" },

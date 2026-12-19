@@ -1,8 +1,8 @@
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useCall } from "frappe-ui";
 
-const COSTING = "/api/v2/method/erpnext.projects.doctype.project.costing.project_costing.get_project_costing";
-const ACCOUNTS = "/api/v2/method/erpnext.projects.doctype.project.costing.accounts.get_project_accounts";
+const COSTING = "/api/v2/method/openledger.projects.doctype.project.costing.project_costing.get_project_costing";
+const ACCOUNTS = "/api/v2/method/openledger.projects.doctype.project.costing.accounts.get_project_accounts";
 
 /**
  * The Costing tab's data, loaded once the tab is on screen.

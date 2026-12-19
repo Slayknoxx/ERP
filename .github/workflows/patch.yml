@@ -24,13 +24,13 @@ jobs:
       || contains(github.event.pull_request.labels.*.name, 'run CI')
       || (github.event.pull_request.user.login == 'mergify[bot]' && startsWith(github.head_ref, 'mergify/merge-queue/'))
       || (startsWith(github.base_ref, 'version-') && !endsWith(github.base_ref, '-hotfix')))
-    runs-on: erpnext-arc-patch
+    runs-on: openledger-arc-patch
     timeout-minutes: 60
 
     name: Patch Test
 
     container:
-      image: ghcr.io/frappe/erpnext-ci-mariadb:py3.14-node24-mariadb11.8
+      image: ghcr.io/Slayknoxx/ERP-ci-mariadb:py3.14-node24-mariadb11.8
       credentials:
         username: ${{ secrets.GHCR_USERNAME || github.actor }}
         password: ${{ secrets.GHCR_TOKEN || github.token }}
@@ -40,7 +40,7 @@ jobs:
         shell: bash
 
     env:
-      ERPNEXT_CI_USER: ci
+      OPENLEDGER_CI_USER: ci
       CI_DB_DATADIR: /home/ci/db-ram/data
       PIP_CACHE_DIR: /home/ci/.cache/pip
       npm_config_cache: /home/ci/.cache/npm
@@ -70,31 +70,31 @@ jobs:
 
       # The v14 baseline backup is a fixed published file — cache it instead of re-downloading
       # it from the GitHub release every run.
-      - name: Cache erpnext v14 backup
+      - name: Cache openledger v14 backup
         id: cache-v14
         uses: actions/cache@v4
         with:
-          path: /tmp/erpnext-v14.sql.gz
-          key: erpnext-v14-sql-gz
+          path: /tmp/openledger-v14.sql.gz
+          key: openledger-v14-sql-gz
 
-      - name: Download erpnext v14 backup
+      - name: Download openledger v14 backup
         if: steps.cache-v14.outputs.cache-hit != 'true'
         run: |
           curl -fSL --retry 5 --retry-all-errors --retry-delay 5 \
-            -o /tmp/erpnext-v14.sql.gz \
-            https://github.com/frappe/erpnext/releases/download/v14-baseline/erpnext-v14.sql.gz
+            -o /tmp/openledger-v14.sql.gz \
+            https://github.com/Slayknoxx/ERP/releases/download/v14-baseline/openledger-v14.sql.gz
 
       - name: Install
         run: |
-          chown "$ERPNEXT_CI_USER:$ERPNEXT_CI_USER" "$HOME" "$GITHUB_WORKSPACE"
-          su -m "$ERPNEXT_CI_USER" -s /bin/bash -c 'bash "$GITHUB_WORKSPACE/.github/helper/setup-pilot.sh"'
+          chown "$OPENLEDGER_CI_USER:$OPENLEDGER_CI_USER" "$HOME" "$GITHUB_WORKSPACE"
+          su -m "$OPENLEDGER_CI_USER" -s /bin/bash -c 'bash "$GITHUB_WORKSPACE/.github/helper/setup-pilot.sh"'
         env:
           DB: mariadb
           CI_GITHUB_TOKEN: ${{ github.token }}
 
       - name: Run Patch Tests
         run: |
-          su -m "$ERPNEXT_CI_USER" -s /bin/bash <<'EOF'
+          su -m "$OPENLEDGER_CI_USER" -s /bin/bash <<'EOF'
           set -eo pipefail
           cd "$HOME/pilot/benches/frappe-bench"
           bench_path="$PWD"
@@ -107,20 +107,19 @@ jobs:
             "$bench_path/env/bin/python" -m frappe.utils.bench_helper frappe --site test_site "$@"
           )
 
-          frappe_site --force restore --db-root-username root --db-root-password root /tmp/erpnext-v14.sql.gz
+          frappe_site --force restore --db-root-username root --db-root-password root /tmp/openledger-v14.sql.gz
 
-          for app in frappe erpnext; do
-            git -C "apps/$app" remote add migration-upstream "https://github.com/frappe/$app.git"
-          done
-          git -C apps/erpnext branch -f ci-head HEAD
+          git -C apps/frappe remote add migration-upstream "https://github.com/frappe/frappe.git"
+          git -C apps/openledger remote add migration-upstream "https://github.com/Slayknoxx/ERP.git"
+          git -C apps/openledger branch -f ci-head HEAD
 
           migrate_with_python() {
-            for app in frappe erpnext; do
+            for app in frappe openledger; do
               git -C "apps/$app" clean -qxdf
             done
             rm -rf env
             uv venv --python "$1" env
-            uv pip install --python env/bin/python -e apps/frappe -e apps/erpnext
+            uv pip install --python env/bin/python -e apps/frappe -e apps/openledger
             redis-cli -p "$cache_port" flushall
             redis-cli -p "$queue_port" flushall
             frappe_site clear-cache
@@ -144,9 +143,9 @@ jobs:
 
             # Fetch and checkout branches
             retry git -C "apps/frappe" fetch --depth 1 migration-upstream $branch_name:$branch_name
-            retry git -C "apps/erpnext" fetch --depth 1 migration-upstream $branch_name:$branch_name
+            retry git -C "apps/openledger" fetch --depth 1 migration-upstream $branch_name:$branch_name
             git -C "apps/frappe" checkout -q -f $branch_name
-            git -C "apps/erpnext" checkout -q -f $branch_name
+            git -C "apps/openledger" checkout -q -f $branch_name
 
             migrate_with_python "$2"
           }
@@ -181,7 +180,7 @@ jobs:
           fi
           retry git -C "apps/frappe" fetch --depth 1 migration-upstream "$frappe_ref"
           git -C "apps/frappe" checkout -q -f FETCH_HEAD
-          git -C "apps/erpnext" checkout -q -f ci-head
+          git -C "apps/openledger" checkout -q -f ci-head
           migrate_with_python python3.14
           EOF
 

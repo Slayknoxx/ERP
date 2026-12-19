@@ -14,7 +14,7 @@ const ViewBankStatementImportLog = lazy(() => import('@/pages/ViewBankStatementI
 function App() {
 	useEffect(() => {
 		// Check if user is logged in by checking the Cookie "user_id"
-		// In Frappe, unauthenticated users are "Guest"
+		// In the framework, unauthenticated users are "Guest"
 		const userId = document.cookie?.split('; ').find(row => row.startsWith('user_id='))?.split('=')[1]?.trim()
 		const isLoggedIn = userId !== 'Guest'
 
@@ -22,7 +22,7 @@ function App() {
 			if (import.meta.env.DEV) {
 				return
 			}
-			// Redirect to Frappe login page
+			// Redirect to framework login page
 			window.location.href = '/login?redirect-to=/banking'
 			return
 		}

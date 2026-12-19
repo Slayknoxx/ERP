@@ -1,6 +1,6 @@
 import { useCall } from "frappe-ui";
 
-const METHOD = "/api/v2/method/erpnext.manufacturing.page.bom_browser.bom_browser";
+const METHOD = "/api/v2/method/openledger.manufacturing.page.bom_browser.bom_browser";
 
 // GET, as desk keeps its CSRF token where frappe-ui does not read it, and a read needs none.
 
